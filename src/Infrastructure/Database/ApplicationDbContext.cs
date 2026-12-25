@@ -3,7 +3,7 @@ using Application.Abstractions.Data;
 using Domain.Industry;
 using Domain.Todos;
 using Domain.Users;
-using Infrastructure.Users;
+using Infrastructure.Authentication;
 using Infrastructure.Authorization;
 using Infrastructure.DomainEvents;
 using Microsoft.AspNetCore.Identity;

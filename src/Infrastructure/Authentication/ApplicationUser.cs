@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
 
-namespace Infrastructure.Users;
+namespace Infrastructure.Authentication;
 
 public class ApplicationUser : IdentityUser<Guid>
 {
