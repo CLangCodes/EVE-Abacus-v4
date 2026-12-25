@@ -19,4 +19,11 @@ public static class UserErrors
     public static readonly Error EmailNotUnique = Error.Conflict(
         "Users.EmailNotUnique",
         "The provided email is not unique");
+    public static readonly Error RoleNotFound = Error.NotFound(
+        "Users.RoleNotFound",
+        "The specified role was not found");
+
+    public static readonly Error RegistrationFailed = Error.NotFound(
+        "Users.RegistrationFailed",
+        "The user registration failed.");
 }

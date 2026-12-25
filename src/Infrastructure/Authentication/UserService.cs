@@ -1,0 +1,129 @@
+﻿
+using System.Buffers.Text;
+using System.Text;
+using System.Text.Encodings.Web;
+using Application.Abstractions.Authentication;
+using Application.Users.Register;
+using Domain.Users;
+using Infrastructure.Authorization;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+//using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Options;
+using SharedKernel;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace Infrastructure.Authentication;
+
+public class UserService(
+    UserManager<ApplicationUser> userManager,
+    IUserStore<ApplicationUser> userStore,
+    IEmailSender<ApplicationUser> emailSender,
+    RoleManager<ApplicationRole> roleManager,
+    IOptions<BaseUrlOptions> baseUrl
+    ) : IUserService
+{
+    public Task<Result<User>> GetByIdAsync(
+        Guid id, 
+        CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<Result<RegisterUserResponse>> RegisterAsync(
+        string email,
+        string password,
+        Uri returnUrl,
+        CancellationToken cancellationToken)
+    {
+        ApplicationUser newUser;
+        IUserEmailStore<ApplicationUser> emailStore = GetEmailStore();
+
+        try
+        {
+            newUser = ApplicationUser.CreateUser();
+        } catch
+        {
+            throw new InvalidOperationException($"Can't create an instance of '{nameof(ApplicationUser)}'. " +
+                $"Ensure that '{nameof(ApplicationUser)}' is not an abstract class and has a parameterless constructor.");
+        }
+
+        await userStore.SetUserNameAsync(newUser, email, cancellationToken);
+
+        await emailStore.SetEmailAsync(newUser, email, CancellationToken.None);
+
+        IdentityResult result = await userManager.CreateAsync(newUser, password);
+
+        if (!result.Succeeded)
+        {
+            return Result.Failure<RegisterUserResponse>(UserErrors.RegistrationFailed);
+        }
+
+        Result<Uri> confirmationResult = await SendConfirmationEmail(
+            newUser.Id.ToString(),
+            newUser.Email!,
+            returnUrl,
+            cancellationToken);
+
+        Result roleAssignmentResult = await AssignUserToRole(newUser, RoleType.User);
+
+        if (!roleAssignmentResult.IsSuccess)
+        {
+            return Result.Failure<RegisterUserResponse>(roleAssignmentResult.Error);
+        }
+
+        return Result.Success(new RegisterUserResponse(newUser.Id, confirmationResult.Value));
+    }
+
+    private IUserEmailStore<ApplicationUser> GetEmailStore()
+    {
+        if (!userManager.SupportsUserEmail)
+        {
+            throw new NotSupportedException("The default UI requires a user store with email support.");
+        }
+        return (IUserEmailStore<ApplicationUser>)userStore;
+    }
+
+    public async Task<Result<Uri>> SendConfirmationEmail(
+        string userId, 
+        string email, 
+        Uri returnUrl,
+        CancellationToken cancellationToken)
+    {
+        ApplicationUser? user = await userManager.FindByEmailAsync(email);
+
+        if (user is null)
+            return (Result<Uri>)Result.Failure(UserErrors.NotFoundByEmail); 
+
+        string code = await userManager.GenerateEmailConfirmationTokenAsync(user);
+        code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+        BaseUrlOptions baseUrlValue = baseUrl.Value;
+        var uriBuilder = new UriBuilder(baseUrlValue.BaseUrl)
+        {
+            Path = "Account/ConfirmEmail",
+            Query = $"userId={Uri.EscapeDataString(user.Id.ToString())}" +
+                $"&code={Uri.EscapeDataString(code)}" +
+                $"&returnUrl={Uri.EscapeDataString(returnUrl.OriginalString)}"
+        };
+
+        string callbackUrl = uriBuilder.Uri.ToString();
+
+        await emailSender.SendConfirmationLinkAsync(user, email, HtmlEncoder.Default.Encode(callbackUrl));
+        
+        return Result<Uri>.Success(uriBuilder.Uri);
+    }
+
+    private async Task<Result> AssignUserToRole(
+        ApplicationUser user,
+        string role)
+    {
+        if (!await roleManager.RoleExistsAsync(role))
+        {
+            return Result.Failure(UserErrors.RoleNotFound);
+        }
+        await userManager.AddToRoleAsync(user, role);
+        return Result.Success();
+    }
+}

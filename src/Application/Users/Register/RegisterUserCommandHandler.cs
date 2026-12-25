@@ -7,30 +7,22 @@ using SharedKernel;
 
 namespace Application.Users.Register;
 
-internal sealed class RegisterUserCommandHandler(IApplicationDbContext context)
-    : ICommandHandler<RegisterUserCommand, Guid>
+internal sealed class RegisterUserCommandHandler(IUserService userService)
+    : ICommandHandler<RegisterUserCommand, RegisterUserResponse>
 {
-    public async Task<Result<Guid>> Handle(RegisterUserCommand command, CancellationToken cancellationToken)
+    public async Task<Result<RegisterUserResponse>> Handle(RegisterUserCommand command, CancellationToken cancellationToken)
     {
-        if (await context.EAUsers.AnyAsync(u => u.Email == command.Email, cancellationToken))
+        Result<RegisterUserResponse> result = await userService.RegisterAsync(
+            command.Email,
+            command.Password,
+            command.ReturnUrl,
+            cancellationToken);
+
+        if (!result.IsSuccess)
         {
-            return Result.Failure<Guid>(UserErrors.EmailNotUnique);
+            return Result.Failure<RegisterUserResponse>(result.Error);
         }
 
-        var user = new User
-        (
-            Guid.NewGuid(),
-            command.Email,
-            command.FirstName,
-            command.LastName
-        );
-
-        user.Raise(new UserRegisteredDomainEvent(user.Id));
-
-        context.EAUsers.Add(user);
-
-        await context.SaveChangesAsync(cancellationToken);
-
-        return user.Id;
+        return Result.Success(new RegisterUserResponse(result.Value.Id, result.Value.RedirectUri));
     }
 }

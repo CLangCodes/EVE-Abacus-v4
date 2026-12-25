@@ -1,18 +1,35 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Application.Users.Register;
 using Domain.Users;
+using SharedKernel;
 
 namespace Application.Abstractions.Authentication;
 
-internal interface IUserService
+public interface IUserService
 {
-    Task<Guid> RegisterAsync(User user, 
+    Task<Result<RegisterUserResponse>> RegisterAsync(
+        string email, 
         string password, 
-        string role, 
+        Uri returnUrl,
         CancellationToken cancellationToken);
 
-    Task<User?> GetByIdAsync(
+    Task<Result<User>> GetByIdAsync(
         Guid id, 
+        CancellationToken cancellationToken);
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <param name="email"></param>
+    /// <param name="returnUrl"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns> The redirect Uri. </returns>
+    Task<Result<Uri>> SendConfirmationEmail(
+        string userId,
+        string email,
+        Uri returnUrl,
         CancellationToken cancellationToken);
 }

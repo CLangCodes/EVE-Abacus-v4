@@ -17,7 +17,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261225202519_MSIdentitiesUsersAndRoles";
+    public override string LastMigrationId => "20261225222712_UserPropertiesMod1";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -461,16 +461,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("text")
                     .HasColumnName("email");
 
-                b.Property<string>("FirstName")
-                    .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("first_name");
-
-                b.Property<string>("LastName")
-                    .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("last_name");
-
                 b.HasKey("Id")
                     .HasName("pk_ea_users");
 
@@ -481,39 +471,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("ea_users", "public");
             });
 
-        modelBuilder.Entity("Infrastructure.Authorization.ApplicationRole", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid")
-                    .HasColumnName("id");
-
-                b.Property<string>("ConcurrencyStamp")
-                    .IsConcurrencyToken()
-                    .HasColumnType("text")
-                    .HasColumnName("concurrency_stamp");
-
-                b.Property<string>("Name")
-                    .HasMaxLength(256)
-                    .HasColumnType("character varying(256)")
-                    .HasColumnName("name");
-
-                b.Property<string>("NormalizedName")
-                    .HasMaxLength(256)
-                    .HasColumnType("character varying(256)")
-                    .HasColumnName("normalized_name");
-
-                b.HasKey("Id")
-                    .HasName("pk_asp_net_roles");
-
-                b.HasIndex("NormalizedName")
-                    .IsUnique()
-                    .HasDatabaseName("RoleNameIndex");
-
-                b.ToTable("AspNetRoles", "identity");
-            });
-
-        modelBuilder.Entity("Infrastructure.Users.ApplicationUser", b =>
+        modelBuilder.Entity("Infrastructure.Authentication.ApplicationUser", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -592,6 +550,38 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("UserNameIndex");
 
                 b.ToTable("AspNetUsers", "identity");
+            });
+
+        modelBuilder.Entity("Infrastructure.Authorization.ApplicationRole", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<string>("ConcurrencyStamp")
+                    .IsConcurrencyToken()
+                    .HasColumnType("text")
+                    .HasColumnName("concurrency_stamp");
+
+                b.Property<string>("Name")
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("name");
+
+                b.Property<string>("NormalizedName")
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("normalized_name");
+
+                b.HasKey("Id")
+                    .HasName("pk_asp_net_roles");
+
+                b.HasIndex("NormalizedName")
+                    .IsUnique()
+                    .HasDatabaseName("RoleNameIndex");
+
+                b.ToTable("AspNetRoles", "identity");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -777,7 +767,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
             {
-                b.HasOne("Infrastructure.Users.ApplicationUser", null)
+                b.HasOne("Infrastructure.Authentication.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -787,7 +777,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
             {
-                b.HasOne("Infrastructure.Users.ApplicationUser", null)
+                b.HasOne("Infrastructure.Authentication.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -804,7 +794,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasConstraintName("fk_asp_net_user_roles_asp_net_roles_role_id");
 
-                b.HasOne("Infrastructure.Users.ApplicationUser", null)
+                b.HasOne("Infrastructure.Authentication.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -814,7 +804,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
             {
-                b.HasOne("Infrastructure.Users.ApplicationUser", null)
+                b.HasOne("Infrastructure.Authentication.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)

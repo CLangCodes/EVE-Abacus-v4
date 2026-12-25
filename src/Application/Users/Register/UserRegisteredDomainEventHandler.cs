@@ -1,21 +1,28 @@
-﻿using Domain.Users;
+﻿using Application.Abstractions.Authentication;
+using Domain.Users;
+using Microsoft.Extensions.Logging;
 using SharedKernel;
 
 namespace Application.Users.Register;
 
 internal sealed class UserRegisteredDomainEventHandler : IDomainEventHandler<UserRegisteredDomainEvent>
 {
-    public Task Handle(UserRegisteredDomainEvent domainEvent, CancellationToken cancellationToken)
+    public Task Handle(
+        UserRegisteredDomainEvent domainEvent, 
+        //ILogger<UserRegisteredDomainEventHandler> logger,
+        CancellationToken cancellationToken)
     {
-        // TODO: Send an email verification link, etc.
-        return Task.CompletedTask;
-    }
-}
+        //userService.SendConfirmationEmail(
+        //    domainEvent.UserId.ToString(),
+        //    domainEvent.Email,
+        //    domainEvent.ReturnUrl,
+        //    cancellationToken);
 
-internal sealed class UserRegisteredDomainEventHandler1 : IDomainEventHandler<UserRegisteredDomainEvent>
-{
-    public Task Handle(UserRegisteredDomainEvent domainEvent, CancellationToken cancellationToken)
-    {
+        //logger.LogInformation("User registered with ID: {UserId}, Email: {Email}, ReturnUrl: {ReturnUrl}",
+        //    domainEvent.UserId,
+        //    domainEvent.Email,
+        //    domainEvent.ReturnUrl);
+
         // TODO: Send an email verification link, etc.
         return Task.CompletedTask;
     }
