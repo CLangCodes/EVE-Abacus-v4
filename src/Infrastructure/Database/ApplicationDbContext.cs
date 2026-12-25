@@ -1,4 +1,5 @@
 ﻿using Application.Abstractions.Data;
+using Domain.Industry;
 using Domain.Todos;
 using Domain.Users;
 using Infrastructure.DomainEvents;
@@ -13,6 +14,10 @@ public sealed class ApplicationDbContext(
     : DbContext(options), IApplicationDbContext
 {
     public DbSet<User> Users { get; set; }
+
+
+    public DbSet<Blueprint> Blueprints { get; set; }
+    public DbSet<Order> Orders { get; set; }
 
     public DbSet<TodoItem> TodoItems { get; set; }
 

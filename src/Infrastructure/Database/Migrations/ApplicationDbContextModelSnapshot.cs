@@ -19,10 +19,380 @@ namespace Infrastructure.Database.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("public")
-                .HasAnnotation("ProductVersion", "8.0.7")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("Domain.Industry.Blueprint", b =>
+                {
+                    b.Property<long>("TypeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("type_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("TypeId"));
+
+                    b.Property<int>("Activity")
+                        .HasColumnType("integer")
+                        .HasColumnName("activity");
+
+                    b.Property<double?>("BasePrice")
+                        .HasColumnType("double precision")
+                        .HasColumnName("base_price");
+
+                    b.Property<double?>("Capacity")
+                        .HasColumnType("double precision")
+                        .HasColumnName("capacity");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<long?>("FactionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("faction_id");
+
+                    b.Property<long?>("GraphicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("graphic_id");
+
+                    b.Property<long>("GroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("group_id");
+
+                    b.Property<long?>("IconId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("icon_id");
+
+                    b.Property<long?>("MarketGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("market_group_id");
+
+                    b.Property<double?>("Mass")
+                        .HasColumnType("double precision")
+                        .HasColumnName("mass");
+
+                    b.Property<long>("MaterialEfficiency")
+                        .HasColumnType("bigint")
+                        .HasColumnName("material_efficiency");
+
+                    b.Property<long?>("MetaGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("meta_group_id");
+
+                    b.Property<int>("PortionSize")
+                        .HasColumnType("integer")
+                        .HasColumnName("portion_size");
+
+                    b.Property<bool>("Published")
+                        .HasColumnType("boolean")
+                        .HasColumnName("published");
+
+                    b.Property<byte?>("RaceId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("race_id");
+
+                    b.Property<double?>("Radius")
+                        .HasColumnType("double precision")
+                        .HasColumnName("radius");
+
+                    b.Property<long?>("SoundId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("sound_id");
+
+                    b.Property<long>("TimeEfficiency")
+                        .HasColumnType("bigint")
+                        .HasColumnName("time_efficiency");
+
+                    b.Property<TimeSpan>("TimeSpan")
+                        .HasColumnType("interval")
+                        .HasColumnName("time_span");
+
+                    b.Property<string>("TypeName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("type_name");
+
+                    b.Property<long?>("VariationparentTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("variationparent_type_id");
+
+                    b.Property<double?>("Volume")
+                        .HasColumnType("double precision")
+                        .HasColumnName("volume");
+
+                    b.HasKey("TypeId")
+                        .HasName("pk_blueprints");
+
+                    b.ToTable("blueprints", "public");
+                });
+
+            modelBuilder.Entity("Domain.Industry.Material", b =>
+                {
+                    b.Property<long>("TypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("type_id");
+
+                    b.Property<int>("Activity")
+                        .HasColumnType("integer")
+                        .HasColumnName("activity");
+
+                    b.Property<double?>("BasePrice")
+                        .HasColumnType("double precision")
+                        .HasColumnName("base_price");
+
+                    b.Property<double?>("Capacity")
+                        .HasColumnType("double precision")
+                        .HasColumnName("capacity");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<long?>("FactionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("faction_id");
+
+                    b.Property<long?>("GraphicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("graphic_id");
+
+                    b.Property<long>("GroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("group_id");
+
+                    b.Property<long?>("IconId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("icon_id");
+
+                    b.Property<long?>("MarketGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("market_group_id");
+
+                    b.Property<double?>("Mass")
+                        .HasColumnType("double precision")
+                        .HasColumnName("mass");
+
+                    b.Property<long?>("MetaGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("meta_group_id");
+
+                    b.Property<int>("PortionSize")
+                        .HasColumnType("integer")
+                        .HasColumnName("portion_size");
+
+                    b.Property<bool>("Published")
+                        .HasColumnType("boolean")
+                        .HasColumnName("published");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity");
+
+                    b.Property<byte?>("RaceId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("race_id");
+
+                    b.Property<double?>("Radius")
+                        .HasColumnType("double precision")
+                        .HasColumnName("radius");
+
+                    b.Property<long?>("SoundId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("sound_id");
+
+                    b.Property<string>("TypeName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("type_name");
+
+                    b.Property<long?>("VariationparentTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("variationparent_type_id");
+
+                    b.Property<double?>("Volume")
+                        .HasColumnType("double precision")
+                        .HasColumnName("volume");
+
+                    b.HasKey("TypeId")
+                        .HasName("pk_material");
+
+                    b.ToTable("material", "public");
+                });
+
+            modelBuilder.Entity("Domain.Industry.Order", b =>
+                {
+                    b.Property<long>("OrderId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("order_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("OrderId"));
+
+                    b.Property<byte>("ActivityId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("activity_id");
+
+                    b.Property<long>("BatchId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("batch_id");
+
+                    b.Property<string>("BlueprintName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("blueprint_name");
+
+                    b.Property<long>("BlueprintTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("blueprint_type_id");
+
+                    b.Property<int>("Copies")
+                        .HasColumnType("integer")
+                        .HasColumnName("copies");
+
+                    b.Property<int>("MaterialEfficiency")
+                        .HasColumnType("integer")
+                        .HasColumnName("material_efficiency");
+
+                    b.Property<long?>("ParentBlueprintTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("parent_blueprint_type_id");
+
+                    b.Property<long?>("ParentOrderId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("parent_order_id");
+
+                    b.Property<int>("ProducedPerRun")
+                        .HasColumnType("integer")
+                        .HasColumnName("produced_per_run");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("product_name");
+
+                    b.Property<long>("ProductTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("product_type_id");
+
+                    b.Property<int>("Runs")
+                        .HasColumnType("integer")
+                        .HasColumnName("runs");
+
+                    b.Property<int>("TimeEfficiency")
+                        .HasColumnType("integer")
+                        .HasColumnName("time_efficiency");
+
+                    b.HasKey("OrderId")
+                        .HasName("pk_orders");
+
+                    b.HasIndex("ParentOrderId")
+                        .HasDatabaseName("ix_orders_parent_order_id");
+
+                    b.ToTable("orders", "public");
+                });
+
+            modelBuilder.Entity("Domain.Industry.Product", b =>
+                {
+                    b.Property<long>("TypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("type_id");
+
+                    b.Property<int>("Activity")
+                        .HasColumnType("integer")
+                        .HasColumnName("activity");
+
+                    b.Property<double?>("BasePrice")
+                        .HasColumnType("double precision")
+                        .HasColumnName("base_price");
+
+                    b.Property<long>("BlueprintTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("blueprint_type_id");
+
+                    b.Property<double?>("Capacity")
+                        .HasColumnType("double precision")
+                        .HasColumnName("capacity");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<long?>("FactionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("faction_id");
+
+                    b.Property<long?>("GraphicId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("graphic_id");
+
+                    b.Property<long>("GroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("group_id");
+
+                    b.Property<long?>("IconId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("icon_id");
+
+                    b.Property<long?>("MarketGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("market_group_id");
+
+                    b.Property<double?>("Mass")
+                        .HasColumnType("double precision")
+                        .HasColumnName("mass");
+
+                    b.Property<long?>("MetaGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("meta_group_id");
+
+                    b.Property<int>("PortionSize")
+                        .HasColumnType("integer")
+                        .HasColumnName("portion_size");
+
+                    b.Property<bool>("Published")
+                        .HasColumnType("boolean")
+                        .HasColumnName("published");
+
+                    b.Property<int>("QuantityProducedPerRun")
+                        .HasColumnType("integer")
+                        .HasColumnName("quantity_produced_per_run");
+
+                    b.Property<byte?>("RaceId")
+                        .HasColumnType("smallint")
+                        .HasColumnName("race_id");
+
+                    b.Property<double?>("Radius")
+                        .HasColumnType("double precision")
+                        .HasColumnName("radius");
+
+                    b.Property<long?>("SoundId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("sound_id");
+
+                    b.Property<decimal?>("SuccessChance")
+                        .HasColumnType("numeric")
+                        .HasColumnName("success_chance");
+
+                    b.Property<string>("TypeName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("type_name");
+
+                    b.Property<long?>("VariationparentTypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("variationparent_type_id");
+
+                    b.Property<double?>("Volume")
+                        .HasColumnType("double precision")
+                        .HasColumnName("volume");
+
+                    b.HasKey("TypeId")
+                        .HasName("pk_product");
+
+                    b.ToTable("product", "public");
+                });
 
             modelBuilder.Entity("Domain.Todos.TodoItem", b =>
                 {
@@ -52,7 +422,7 @@ namespace Infrastructure.Database.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_completed");
 
-                    b.Property<List<string>>("Labels")
+                    b.PrimitiveCollection<List<string>>("Labels")
                         .IsRequired()
                         .HasColumnType("text[]")
                         .HasColumnName("labels");
@@ -111,6 +481,37 @@ namespace Infrastructure.Database.Migrations
                     b.ToTable("users", "public");
                 });
 
+            modelBuilder.Entity("Domain.Industry.Material", b =>
+                {
+                    b.HasOne("Domain.Industry.Blueprint", null)
+                        .WithMany("Materials")
+                        .HasForeignKey("TypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_material_blueprints_type_id");
+                });
+
+            modelBuilder.Entity("Domain.Industry.Order", b =>
+                {
+                    b.HasOne("Domain.Industry.Order", "ParentOrder")
+                        .WithMany("ChildrenOrders")
+                        .HasForeignKey("ParentOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .HasConstraintName("fk_orders_orders_parent_order_id");
+
+                    b.Navigation("ParentOrder");
+                });
+
+            modelBuilder.Entity("Domain.Industry.Product", b =>
+                {
+                    b.HasOne("Domain.Industry.Blueprint", null)
+                        .WithOne("Product")
+                        .HasForeignKey("Domain.Industry.Product", "TypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_blueprints_type_id");
+                });
+
             modelBuilder.Entity("Domain.Todos.TodoItem", b =>
                 {
                     b.HasOne("Domain.Users.User", null)
@@ -119,6 +520,19 @@ namespace Infrastructure.Database.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_todo_items_users_user_id");
+                });
+
+            modelBuilder.Entity("Domain.Industry.Blueprint", b =>
+                {
+                    b.Navigation("Materials");
+
+                    b.Navigation("Product")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Industry.Order", b =>
+                {
+                    b.Navigation("ChildrenOrders");
                 });
 #pragma warning restore 612, 618
         }

@@ -6,7 +6,7 @@ namespace Domain.Industry;
 /// All blueprints contained in this object must be of the same type, 
 /// activity, and research level.
 /// </summary>
-public sealed class Order : Entity
+public class Order : Entity
 {
     public long OrderId { get; set; }
     public long BatchId { get; set; }

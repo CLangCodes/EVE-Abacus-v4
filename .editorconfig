@@ -5,6 +5,7 @@ root = true
 
 #### Core EditorConfig Options ####
 
+
 # Indentation and spacing
 indent_size = 4
 indent_style = space
@@ -417,3 +418,8 @@ dotnet_diagnostic.S6605.severity = none
 
 # S6781: JWT secret keys should not be disclosed
 dotnet_diagnostic.S6781.severity = none
+
+### Migrations folder
+# IDE0161
+dotnet_diagnostic.IDE0161.severity = none
+[*/Migrations/*.cs]

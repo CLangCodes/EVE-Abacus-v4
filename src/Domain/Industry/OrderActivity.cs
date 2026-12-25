@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Domain.Industry;
 
-internal enum OrderActivity
+public enum OrderActivity
 {
     Manufacturing = 1,
     TimeEfficiencyResearch = 3,
