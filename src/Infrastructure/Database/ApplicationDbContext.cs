@@ -1,9 +1,15 @@
-﻿using Application.Abstractions.Data;
+﻿using System.Reflection;
+using Application.Abstractions.Data;
 using Domain.Industry;
 using Domain.Todos;
 using Domain.Users;
+using Infrastructure.Users;
+using Infrastructure.Authorization;
 using Infrastructure.DomainEvents;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using SharedKernel;
 
 namespace Infrastructure.Database;
@@ -11,21 +17,37 @@ namespace Infrastructure.Database;
 public sealed class ApplicationDbContext(
     DbContextOptions<ApplicationDbContext> options,
     IDomainEventsDispatcher domainEventsDispatcher)
-    : DbContext(options), IApplicationDbContext
+    : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>(options), IApplicationDbContext
 {
-    public DbSet<User> Users { get; set; }
-
-
+    public DbSet<User> EAUsers { get; set; }
     public DbSet<Blueprint> Blueprints { get; set; }
     public DbSet<Order> Orders { get; set; }
 
     public DbSet<TodoItem> TodoItems { get; set; }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating(ModelBuilder builder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+        base.OnModelCreating(builder);
 
-        modelBuilder.HasDefaultSchema(Schemas.Default);
+        builder.HasDefaultSchema(Schemas.Default);
+
+        builder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
+        Assembly identityAssembly = typeof(IdentityUser).Assembly; // Microsoft.Extensions.Identity.Stores
+
+        foreach (IMutableEntityType entityType in builder.Model.GetEntityTypes())
+        {
+            if (entityType.BaseType is not null || entityType.IsOwned())
+                continue; // root tables only
+
+            Type? type = entityType.ClrType;
+            while (type is not null && type.Assembly != identityAssembly)
+                type = type.BaseType;
+
+            if (type is not null)
+                entityType.SetSchema(Schemas.Identity);
+        }
+
     }
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

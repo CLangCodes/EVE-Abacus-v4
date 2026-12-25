@@ -3,6 +3,7 @@ root = true
 # C# files
 [*.cs]
 
+
 #### Core EditorConfig Options ####
 
 
@@ -354,6 +355,9 @@ dotnet_diagnostic.CS8618.severity = none
 # IDE0005
 dotnet_diagnostic.IDE0005.severity = none
 
+# IDE0011
+dotnet_diagnostic.IDE0011.severity = none
+
 # IDE0032: Use auto property
 dotnet_diagnostic.IDE0032.severity = none
 
@@ -419,7 +423,11 @@ dotnet_diagnostic.S6605.severity = none
 # S6781: JWT secret keys should not be disclosed
 dotnet_diagnostic.S6781.severity = none
 
-### Migrations folder
 # IDE0161
 dotnet_diagnostic.IDE0161.severity = none
-[*/Migrations/*.cs]
+
+
+### Migrations folder
+[**/Migrations/*.cs]
+generated_code = true
+dotnet_diagnostic.S101.severity = none
