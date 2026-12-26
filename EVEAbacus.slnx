@@ -10,6 +10,10 @@
     <Project Path="src/Infrastructure/Infrastructure.csproj" />
     <Project Path="src/SharedKernel/SharedKernel.csproj" />
     <Project Path="src/Web.Api/Web.Api.csproj" />
+    <Project Path="src/web.ui/web.ui.esproj">
+      <Build />
+      <Deploy />
+    </Project>
   </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
