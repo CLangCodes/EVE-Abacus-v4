@@ -16,3 +16,7 @@ services:
       dockerfile: src/web.ui/Dockerfile
     ports:
       - 3000:80
+    develop:
+      watch:
+        - action: rebuild
+          path: ./src/web.ui
