@@ -8,30 +8,11 @@ using SharedKernel;
 namespace Application.Users.Login;
 
 internal sealed class LoginUserCommandHandler(
-    IApplicationDbContext context,
-    IPasswordHasher passwordHasher,
-    ITokenProvider tokenProvider) : ICommandHandler<LoginUserCommand, string>
+    IUserService userService) : ICommandHandler<LoginUserCommand>
 {
-    public async Task<Result<string>> Handle(LoginUserCommand command, CancellationToken cancellationToken)
-    {
-        User? user = await context.EAUsers
-            .AsNoTracking()
-            .SingleOrDefaultAsync(u => u.Email == command.Email, cancellationToken);
-
-        if (user is null)
-        {
-            return Result.Failure<string>(UserErrors.NotFoundByEmail);
-        }
-
-        bool verified = passwordHasher.Verify(command.Password, "Blank-This-Is-Broken");
-
-        if (!verified)
-        {
-            return Result.Failure<string>(UserErrors.NotFoundByEmail);
-        }
-
-        string token = tokenProvider.Create(user);
-
-        return token;
-    }
+    public async Task<Result> Handle(LoginUserCommand command, CancellationToken cancellationToken) =>
+        await userService.LogUserInWithPassword(
+            command.Email, 
+            command.Password, 
+            rememberMe: false);
 }

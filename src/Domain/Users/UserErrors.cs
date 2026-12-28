@@ -26,4 +26,12 @@ public static class UserErrors
     public static readonly Error RegistrationFailed = Error.NotFound(
         "Users.RegistrationFailed",
         "The user registration failed.");
+
+    public static readonly Error SignInFailed = Error.Unauthorized(
+        "Users.SignInFailed",
+        "The user name or password was incorrect. Log in failed.");
+
+    public static readonly Error LockedOut = Error.Unauthorized(
+        "Users.LockedOut",
+        "Account is temporarily locked. Try again later.");
 }

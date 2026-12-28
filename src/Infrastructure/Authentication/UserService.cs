@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 //using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using SharedKernel;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -19,12 +20,14 @@ namespace Infrastructure.Authentication;
 
 public class UserService(
     UserManager<ApplicationUser> userManager,
+    SignInManager<ApplicationUser> signInManager,
     IUserStore<ApplicationUser> userStore,
     IEmailSender<ApplicationUser> emailSender,
     RoleManager<ApplicationRole> roleManager,
     IOptions<BaseUrlOptions> baseUrl
     ) : IUserService
 {
+
     public Task<Result<User>> GetByIdAsync(
         Guid id, 
         CancellationToken cancellationToken)
@@ -126,4 +129,31 @@ public class UserService(
         await userManager.AddToRoleAsync(user, role);
         return Result.Success();
     }
+
+    public async Task<Result> LogUserInWithPassword(
+        string email, 
+        string password, 
+        bool rememberMe)
+    {
+        string? normalizedEmail = userManager.NormalizeEmail(email);
+
+        ApplicationUser? user = await userManager.FindByEmailAsync(normalizedEmail);
+
+        if (user is null)
+            return Result.Failure(UserErrors.SignInFailed);
+
+        SignInResult check = await signInManager.CheckPasswordSignInAsync(
+            user, 
+            password, 
+            lockoutOnFailure: false);
+
+        if (check.IsLockedOut)
+            return Result.Failure(UserErrors.LockedOut);
+
+        if (!check.Succeeded)
+            return Result.Failure(UserErrors.SignInFailed);
+
+        return Result.Success();
+    }
+
 }

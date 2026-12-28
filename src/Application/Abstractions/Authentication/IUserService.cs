@@ -9,6 +9,11 @@ namespace Application.Abstractions.Authentication;
 
 public interface IUserService
 {
+    Task<Result> LogUserInWithPassword(
+        string email, 
+        string password, 
+        bool rememberMe);
+
     Task<Result<RegisterUserResponse>> RegisterAsync(
         string email, 
         string password, 
