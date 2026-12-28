@@ -3,6 +3,7 @@ using System.Buffers.Text;
 using System.Text;
 using System.Text.Encodings.Web;
 using Application.Abstractions.Authentication;
+using Application.Users.Login;
 using Application.Users.Register;
 using Domain.Users;
 using Infrastructure.Authorization;
@@ -14,7 +15,6 @@ using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using SharedKernel;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Infrastructure.Authentication;
 
@@ -130,7 +130,7 @@ public class UserService(
         return Result.Success();
     }
 
-    public async Task<Result> LogUserInWithPassword(
+    public async Task<Result<LoginUserResponse>> LogUserInWithPassword(
         string email, 
         string password, 
         bool rememberMe)
@@ -140,7 +140,7 @@ public class UserService(
         ApplicationUser? user = await userManager.FindByEmailAsync(normalizedEmail);
 
         if (user is null)
-            return Result.Failure(UserErrors.SignInFailed);
+            return Result.Failure<LoginUserResponse>(UserErrors.SignInFailed);
 
         SignInResult check = await signInManager.CheckPasswordSignInAsync(
             user, 
@@ -148,12 +148,12 @@ public class UserService(
             lockoutOnFailure: false);
 
         if (check.IsLockedOut)
-            return Result.Failure(UserErrors.LockedOut);
+            return Result.Failure<LoginUserResponse>(UserErrors.LockedOut);
 
         if (!check.Succeeded)
-            return Result.Failure(UserErrors.SignInFailed);
+            return Result.Failure<LoginUserResponse>(UserErrors.SignInFailed);
 
-        return Result.Success();
+        return Result.Success(new LoginUserResponse());
     }
 
 }

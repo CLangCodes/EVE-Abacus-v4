@@ -5,5 +5,6 @@ namespace Domain.Users;
 public sealed record UserRegisteredDomainEvent(
     Guid UserId,
     string Email,
-    Uri ReturnUrl
+    Uri ReturnUrl,
+    DateTime Timestamp
     ) : IDomainEvent;

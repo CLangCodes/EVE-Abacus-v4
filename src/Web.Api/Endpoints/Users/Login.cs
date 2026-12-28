@@ -14,17 +14,17 @@ internal sealed class Login : IEndpoint
     {
         app.MapPost("users/login", async (
             Request request,
-            ICommandHandler<LoginUserCommand> handler,
+            ICommandHandler<LoginUserCommand, LoginUserResponse> handler,
             CancellationToken cancellationToken) =>
         {
             var command = new LoginUserCommand(request.Email, request.Password);
 
-            Result result = await handler.Handle(command, cancellationToken);
+            Result<LoginUserResponse> result = await handler.Handle(command, cancellationToken);
 
-            return result.Match(Results.NoContent, CustomResults.Problem);
+            return result.Match(Results.Ok, CustomResults.Problem);
         })
         .AllowAnonymous()
-        .Produces(StatusCodes.Status204NoContent)
+        .Produces<LoginUserResponse>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status401Unauthorized)
         .WithTags(Tags.Users);
     }
