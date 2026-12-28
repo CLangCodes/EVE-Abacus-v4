@@ -1,37 +1,51 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using System.Reflection;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.OpenApi;
 
 namespace Web.Api.Extensions;
 
 internal static class ServiceCollectionExtensions
 {
-    internal static IServiceCollection AddSwaggerGenWithAuth(this IServiceCollection services)
+    internal static IServiceCollection AddOpenApiWithAuth(this IServiceCollection services)
     {
-        services.AddSwaggerGen(static o =>
+        services.AddOpenApi(options =>
         {
-            o.CustomSchemaIds(id => id.FullName!.Replace('+', '-'));
-
-            var securityScheme = new OpenApiSecurityScheme
+            options.AddDocumentTransformer((document, context, cancellationToken) =>
             {
-                Name = "JWT Authentication",
-                Description = "Enter your JWT token in this field",
-                In = ParameterLocation.Header,
-                Type = SecuritySchemeType.Http,
-                Scheme = JwtBearerDefaults.AuthenticationScheme,
-                BearerFormat = "JWT"
-            };
+                // InformationalVersion comes from <Version>; .NET appends "+<commit sha>", so strip that
+                string? version = typeof(ServiceCollectionExtensions).Assembly
+                    .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+                    .InformationalVersion
+                    .Split('+')[0];
 
-            o.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme, securityScheme);
+                document.Info.Version = version ?? "0.0.0";
+                return Task.CompletedTask;
+            });
 
-            o.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+            // Scalar renders operations in document order; keep DELETE last within each path
+            options.AddDocumentTransformer((document, context, cancellationToken) =>
             {
+                foreach (IOpenApiPathItem pathItem in document.Paths.Values)
                 {
-                    new OpenApiSecuritySchemeReference(JwtBearerDefaults.AuthenticationScheme, document),
-                    []
+                    if (pathItem.Operations is not { Count: > 1 } operations)
+                    {
+                        continue;
+                    }
+
+                    var ordered = operations
+                        .OrderBy(op => op.Key == HttpMethod.Delete)
+                        .ToList();
+
+                    operations.Clear();
+                    foreach ((HttpMethod? method, OpenApiOperation? operation) in ordered)
+                    {
+                        operations.Add(method, operation);
+                    }
                 }
+
+                return Task.CompletedTask;
             });
         });
-
         return services;
     }
 }

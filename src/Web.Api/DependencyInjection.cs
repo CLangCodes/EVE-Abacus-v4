@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Web.Api.Extensions;
 using Web.Api.Infrastructure;
 
 namespace Web.Api;
@@ -13,9 +14,9 @@ public static class DependencyInjection
             data: new Dictionary<string, object> { ["version"] = AppVersion.Value }));
 
         services.AddEndpointsApiExplorer();
-        services.AddSwaggerGen();
 
         // REMARK: If you want to use Controllers, you'll need this.
+        services.AddOpenApiWithAuth();
         services.AddControllers();
 
         services.AddExceptionHandler<GlobalExceptionHandler>();
