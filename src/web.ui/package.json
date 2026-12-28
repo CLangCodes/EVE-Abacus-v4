@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "gen:api": "openapi-typescript http://localhost:5000/swagger/v1/swagger.json -o ./src/api/schema.d.ts"
+    "gen:api": "openapi-typescript http://localhost:5000/openapi/v1.json -o ./src/api/schema.d.ts"
   },
   "dependencies": {
     "openapi-fetch": "^0.17.0",
