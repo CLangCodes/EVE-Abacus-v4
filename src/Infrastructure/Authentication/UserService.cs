@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using SharedKernel;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Infrastructure.Authentication;
 
@@ -116,7 +117,17 @@ public class UserService(
         string callbackUrl = uriBuilder.Uri.ToString();
 
         await emailSender.SendConfirmationLinkAsync(user, email, HtmlEncoder.Default.Encode(callbackUrl));
-        
+
+        List<ConfirmationEmailWasSentDomainEvent> domainEvents = new() { 
+            new(
+                user.Id,
+                user.Email ?? string.Empty,
+                dateTimeProvider.UtcNow)};
+
+        await domainEventsDispatcher.DispatchAsync(
+            domainEvents, 
+            CancellationToken.None);
+
         return Result<Uri>.Success(uriBuilder.Uri);
     }
 
