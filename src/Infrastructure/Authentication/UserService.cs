@@ -7,10 +7,10 @@ using Application.Users.Login;
 using Application.Users.Register;
 using Domain.Users;
 using Infrastructure.Authorization;
+using Infrastructure.DomainEvents;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-//using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -19,6 +19,8 @@ using SharedKernel;
 namespace Infrastructure.Authentication;
 
 public class UserService(
+    IDateTimeProvider dateTimeProvider,
+    IDomainEventsDispatcher domainEventsDispatcher,
     UserManager<ApplicationUser> userManager,
     SignInManager<ApplicationUser> signInManager,
     IUserStore<ApplicationUser> userStore,
@@ -133,7 +135,8 @@ public class UserService(
     public async Task<Result<LoginUserResponse>> LogUserInWithPassword(
         string email, 
         string password, 
-        bool rememberMe)
+        bool rememberMe,
+        Uri? returnUrl)
     {
         string? normalizedEmail = userManager.NormalizeEmail(email);
 
@@ -141,7 +144,7 @@ public class UserService(
 
         if (user is null)
             return Result.Failure<LoginUserResponse>(UserErrors.SignInFailed);
-
+        
         SignInResult check = await signInManager.CheckPasswordSignInAsync(
             user, 
             password, 
@@ -152,6 +155,14 @@ public class UserService(
 
         if (!check.Succeeded)
             return Result.Failure<LoginUserResponse>(UserErrors.SignInFailed);
+
+        List<UserLoggedInDomainEvent> domainEvent = [new UserLoggedInDomainEvent(
+            user.Id,
+            user.Email!,
+            returnUrl ?? baseUrl.Value.BaseUrl,
+            dateTimeProvider.UtcNow)];
+        
+        await domainEventsDispatcher.DispatchAsync(domainEvent);
 
         return Result.Success(new LoginUserResponse());
     }

@@ -16,5 +16,6 @@ internal sealed class LoginUserCommandHandler(
         await userService.LogUserInWithPassword(
             command.Email, 
             command.Password, 
-            rememberMe: false);
+            rememberMe: false,
+            null);
 }

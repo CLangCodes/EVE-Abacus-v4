@@ -13,7 +13,8 @@ public interface IUserService
     Task<Result<LoginUserResponse>> LogUserInWithPassword(
         string email, 
         string password, 
-        bool rememberMe);
+        bool rememberMe,
+        Uri? returnUrl);
 
     Task<Result<RegisterUserResponse>> RegisterAsync(
         string email, 
