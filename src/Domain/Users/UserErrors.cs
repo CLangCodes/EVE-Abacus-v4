@@ -35,6 +35,10 @@ public static class UserErrors
         "Users.LockedOut",
         "Account is temporarily locked. Try again later.");
 
+    public static readonly Error ConfirmationEmailNotSent = Error.Failure(
+        "Users.ConfirmationEmailNotSent",
+        "Failed to send confirmation email.");
+
     public static readonly Error InvalidEmailConfirmationCode = Error.Unauthorized(
         "Users.InvalidEmailConfirmationCode",
         "The provided email confirmation code is invalid.");
