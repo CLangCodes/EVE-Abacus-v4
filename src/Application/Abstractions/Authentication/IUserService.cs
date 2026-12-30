@@ -39,4 +39,8 @@ public interface IUserService
         string email,
         Uri returnUrl,
         CancellationToken cancellationToken);
+
+    Task<Result> ConfirmEmail(
+        string userId,
+        string code);
 }

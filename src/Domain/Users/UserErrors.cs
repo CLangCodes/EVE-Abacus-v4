@@ -34,4 +34,8 @@ public static class UserErrors
     public static readonly Error LockedOut = Error.Unauthorized(
         "Users.LockedOut",
         "Account is temporarily locked. Try again later.");
+
+    public static readonly Error InvalidEmailConfirmationCode = Error.Unauthorized(
+        "Users.InvalidEmailConfirmationCode",
+        "The provided email confirmation code is invalid.");
 }
