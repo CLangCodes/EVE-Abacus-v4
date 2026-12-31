@@ -16,6 +16,10 @@ public static class UserErrors
         "Users.NotFoundByEmail",
         "The user with the specified email was not found");
 
+    public static readonly Error NotFoundById = Error.NotFound(
+        "Users.NotFoundById",
+        "The user with the specified Id was not found");
+
     public static readonly Error EmailNotUnique = Error.Conflict(
         "Users.EmailNotUnique",
         "The provided email is not unique");
@@ -42,6 +46,10 @@ public static class UserErrors
     public static readonly Error InvalidEmailConfirmationCode = Error.Unauthorized(
         "Users.InvalidEmailConfirmationCode",
         "The provided email confirmation code is invalid.");
+
+    public static readonly Error Invalid2faCode = Error.Unauthorized(
+        "Users.Invalid2faCode",
+        "The provided Verification code is invalid.");
 
     public static readonly Error PasswordResetFailed = Error.Failure(
         "Users.PasswordResetFailed",

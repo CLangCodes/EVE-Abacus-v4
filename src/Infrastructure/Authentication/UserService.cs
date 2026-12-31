@@ -277,7 +277,12 @@ public class UserService(
         return Result.Success<Uri>(redirectUrl);
     }
 
-    public async Task<Result> ChangePassword(string email, string CurrentPassword, string NewPassword, string ConfirmPassword, CancellationToken cancellationToken)
+    public async Task<Result> ChangePassword(
+        string email, 
+        string CurrentPassword, 
+        string NewPassword, 
+        string ConfirmPassword, 
+        CancellationToken cancellationToken)
     {
         ApplicationUser? user = await userManager.FindByEmailAsync(email);
 
@@ -290,5 +295,41 @@ public class UserService(
             return Result.Failure(UserErrors.PasswordResetFailed);
 
         return Result.Success();
+    }
+
+    public async Task<Result<IEnumerable<string>?>> Enable2fa(
+        Guid userId,
+        string code,
+        CancellationToken cancellationToken)
+    {
+        ApplicationUser? user = await userManager.FindByIdAsync(userId.ToString());
+
+        if (user is null)
+            return Result.Failure<IEnumerable<string>?>(UserErrors.NotFoundById);
+
+        string verificationCode = code.Replace(" ", string.Empty).Replace("-", string.Empty);
+
+        bool is2faTokenValid = await userManager.VerifyTwoFactorTokenAsync(
+            user, 
+            userManager.Options.Tokens.AuthenticatorTokenProvider, 
+            verificationCode);
+
+        if (!is2faTokenValid)
+            return Result.Failure<IEnumerable<string>?>(UserErrors.Invalid2faCode);
+
+        await userManager.SetTwoFactorEnabledAsync(user, true);
+
+        int recoveryCodeCount = await userManager.CountRecoveryCodesAsync(user);
+        IEnumerable<string>? recoveryCodes = null;
+        if (recoveryCodeCount == 0)
+            recoveryCodes = await userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, 10);
+
+        List<UserEnabled2faDomainEvent> domainEvents = [ new UserEnabled2faDomainEvent(
+            userId,
+            dateTimeProvider.UtcNow)];
+
+        await domainEventsDispatcher.DispatchAsync(domainEvents, CancellationToken.None);
+
+        return Result.Success(recoveryCodes);
     }
 }

@@ -65,4 +65,9 @@ public interface IUserService
         string NewPassword,
         string ConfirmPassword,
         CancellationToken cancellationToken);
+
+    Task<Result<IEnumerable<string>?>> Enable2fa(
+        Guid userId,
+        string code, 
+        CancellationToken cancellationToken);
 }
