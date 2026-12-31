@@ -54,4 +54,8 @@ public interface IUserService
         string confirmPassword,
         string code,
         CancellationToken cancellationToken);
+
+    Task<Result<Uri>> ForgotPassword(
+        string email,
+        CancellationToken cancellationToken);
 }

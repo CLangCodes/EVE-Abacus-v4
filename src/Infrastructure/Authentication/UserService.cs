@@ -11,6 +11,7 @@ using Infrastructure.DomainEvents;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -252,5 +253,26 @@ public class UserService(
 
         return Result.Success<Uri>(callbackUrl);
 
+    }
+
+    public async Task<Result<Uri>> ForgotPassword(string email, CancellationToken cancellationToken)
+    {
+        using IServiceScope scope = serviceScopeFactory.CreateScope();
+        NavigationManager navigationManger = scope.ServiceProvider.GetRequiredService<NavigationManager>();
+
+        var redirectUrl = new Uri("Account/ForgotPasswordConfirmation");
+
+        ApplicationUser? user = await userManager.FindByEmailAsync(email);
+
+        if (user is null)
+            return Result.Success<Uri>(redirectUrl); // Don't reveal that the user does not exist
+        string code = await userManager.GeneratePasswordResetTokenAsync(user);
+        code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+        string callbackUrl = navigationManger.GetUriWithQueryParameters(
+            navigationManger.ToAbsoluteUri("Account/ResetPassword").AbsoluteUri,
+            new Dictionary<string, object?> { ["code"] = code });
+
+        await emailSender.SendPasswordResetLinkAsync(user, email, HtmlEncoder.Default.Encode(callbackUrl));
+        return Result.Success<Uri>(redirectUrl);
     }
 }
