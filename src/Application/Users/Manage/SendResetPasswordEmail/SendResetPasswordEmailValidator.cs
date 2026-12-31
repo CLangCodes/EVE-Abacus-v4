@@ -1,7 +1,6 @@
-﻿using Application.Users.SendResetPasswordEmail;
-using FluentValidation;
+﻿using FluentValidation;
 
-namespace Application.Users.SendResetPasswordEmail;
+namespace Application.Users.Manage.SendResetPasswordEmail;
 
 internal sealed class SendResetPasswordEmailValidator
  : AbstractValidator<SendResetPasswordEmailCommand>

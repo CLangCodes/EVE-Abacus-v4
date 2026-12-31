@@ -4,7 +4,7 @@ using Application.Users.SendConfirmationEmail;
 using Domain.Users;
 using SharedKernel;
 
-namespace Application.Users.ResetPassword;
+namespace Application.Users.Manage.ResetPassword;
 
 internal sealed class ResetPasswordCommandHandler
     (IUserService userService)

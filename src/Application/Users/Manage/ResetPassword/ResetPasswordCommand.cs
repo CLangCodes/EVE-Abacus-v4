@@ -1,6 +1,6 @@
 ﻿using Application.Abstractions.Messaging;
 
-namespace Application.Users.ResetPassword;
+namespace Application.Users.Manage.ResetPassword;
 
 public sealed record ResetPasswordCommand(
     string Email,

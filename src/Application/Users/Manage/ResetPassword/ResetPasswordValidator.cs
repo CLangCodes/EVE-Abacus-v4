@@ -1,8 +1,7 @@
-﻿using Application.Users.ResetPassword;
-using Application.Users.SendConfirmationEmail;
+﻿using Application.Users.SendConfirmationEmail;
 using FluentValidation;
 
-namespace Application.Users.ResetPassword;
+namespace Application.Users.Manage.ResetPassword;
 
 internal sealed class ResetPasswordValidator
  : AbstractValidator<ResetPasswordCommand>

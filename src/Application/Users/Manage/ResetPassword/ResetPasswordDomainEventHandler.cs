@@ -3,13 +3,13 @@ using Domain.Users;
 using Microsoft.Extensions.Logging;
 using SharedKernel;
 
-namespace Application.Users.SendResetPasswordEmail;
+namespace Application.Users.Manage.ResetPassword;
 
-internal sealed class SendResetPasswordEmailDomainEventHandler
-    : IDomainEventHandler<ConfirmationEmailWasSentDomainEvent>
+internal sealed class ResetPasswordDomainEventHandler
+    : IDomainEventHandler<PasswordWasResetDomainEvent>
 {
     public Task Handle(
-        ConfirmationEmailWasSentDomainEvent domainEvent, 
+        PasswordWasResetDomainEvent domainEvent,
         CancellationToken cancellationToken)
     {
         return Task.CompletedTask;

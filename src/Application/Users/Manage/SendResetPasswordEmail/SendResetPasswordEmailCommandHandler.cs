@@ -3,7 +3,7 @@ using Application.Abstractions.Messaging;
 using Domain.Users;
 using SharedKernel;
 
-namespace Application.Users.SendResetPasswordEmail;
+namespace Application.Users.Manage.SendResetPasswordEmail;
 
 internal sealed class SendResetPasswordEmailCommandHandler
     (IUserService userService)

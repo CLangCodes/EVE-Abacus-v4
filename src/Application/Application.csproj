@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <Folder Include="Users\Login\LoginWith2fa\" />
-    <Folder Include="Users\ForgotPassword\" />
+    <Folder Include="Users\Manage\ForgotPassword\" />
   </ItemGroup>
 
 </Project>
