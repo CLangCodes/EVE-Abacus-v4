@@ -44,6 +44,10 @@ public interface IUserService
         string userId,
         string code);
 
+    Task<Result<Uri>> SendResetPasswordEmail(
+        string email,
+        CancellationToken cancellationToken);
+
     Task<Result> ResetPassword(
         string email,
         string password,

@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using SharedKernel;
 
@@ -26,7 +27,8 @@ public class UserService(
     IUserStore<ApplicationUser> userStore,
     IEmailSender<ApplicationUser> emailSender,
     RoleManager<ApplicationRole> roleManager,
-    IOptions<BaseUrlOptions> baseUrl
+    IOptions<BaseUrlOptions> baseUrl,
+    IServiceScopeFactory serviceScopeFactory
     ) : IUserService
 {
 
@@ -117,11 +119,11 @@ public class UserService(
 
         await emailSender.SendConfirmationLinkAsync(user, email, HtmlEncoder.Default.Encode(callbackUrl));
 
-        List<ConfirmationEmailWasSentDomainEvent> domainEvents = new() { 
+        List<ConfirmationEmailWasSentDomainEvent> domainEvents = [ 
             new(
                 user.Id,
                 user.Email ?? string.Empty,
-                dateTimeProvider.UtcNow)};
+                dateTimeProvider.UtcNow)];
 
         await domainEventsDispatcher.DispatchAsync(
             domainEvents, 
@@ -191,12 +193,12 @@ public class UserService(
         {
             return Result.Failure<LoginUserResponse>(UserErrors.InvalidEmailConfirmationCode);
         }
-        List<UserConfirmedEmailDomainEvent> domainEvents = new() { 
+        List<UserConfirmedEmailDomainEvent> domainEvents = [
             new(
                 user.Id,
                 dateTimeProvider.UtcNow
             )
-        };
+        ];
         await domainEventsDispatcher.DispatchAsync(domainEvents);
         return Result.Success();
     }
@@ -217,12 +219,12 @@ public class UserService(
 
         if (result.Succeeded)
         {
-            List<PasswordWasResetDomainEvent> domainEvents = new() {
+            List<PasswordWasResetDomainEvent> domainEvents = [
                 new(
                     user.Id,
                     dateTimeProvider.UtcNow
                 )
-            };
+            ];
             await domainEventsDispatcher.DispatchAsync(domainEvents, CancellationToken.None);
             return Result.Success();
         }
@@ -230,5 +232,25 @@ public class UserService(
         {
             return Result.Failure(UserErrors.PasswordResetFailed);
         }
+    }
+
+    public async Task<Result<Uri>> SendResetPasswordEmail(string email, CancellationToken cancellationToken)
+    {
+        using IServiceScope scope = serviceScopeFactory.CreateScope();
+        NavigationManager navigationManger = scope.ServiceProvider.GetRequiredService<NavigationManager>();
+
+        ApplicationUser? user = await userManager.FindByEmailAsync(email);
+
+        if (user is null)
+            return Result.Success<Uri>(new Uri("Account/ForgotPasswordConfirmation")); // Don't reveal that the user does not exist
+        
+        string code = await userManager.GeneratePasswordResetTokenAsync(user);
+        code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+        var callbackUrl = new Uri(navigationManger.GetUriWithQueryParameters(
+            navigationManger.ToAbsoluteUri("Account/ResetPassword").AbsoluteUri,
+            new Dictionary<string, object?> { ["code"] = code }));
+
+        return Result.Success<Uri>(callbackUrl);
+
     }
 }

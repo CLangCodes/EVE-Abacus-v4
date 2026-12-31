@@ -24,7 +24,9 @@ internal sealed class ResetPasswordCommandHandler
             cancellationToken);
 
         if (result.IsFailure)
-            return Result.Failure<ResetPasswordResponse>(UserErrors.PasswordResetFailed);
+            return Result.Failure<ResetPasswordResponse>(
+                UserErrors.PasswordResetFailed);
+
         return Result.Success(new ResetPasswordResponse());
     }
 }
