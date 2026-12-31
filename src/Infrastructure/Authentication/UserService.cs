@@ -4,7 +4,7 @@ using System.Text;
 using System.Text.Encodings.Web;
 using Application.Abstractions.Authentication;
 using Application.Users.Login.LoginWithPassword;
-using Application.Users.Register;
+using Application.Users.Registration.Register;
 using Domain.Users;
 using Infrastructure.Authorization;
 using Infrastructure.DomainEvents;

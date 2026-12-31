@@ -1,7 +1,6 @@
-﻿using Application.Users.SendConfirmationEmail;
-using FluentValidation;
+﻿using FluentValidation;
 
-namespace Application.Users.SendConfirmationEmail;
+namespace Application.Users.Registration.SendConfirmationEmail;
 
 internal sealed class SendConfirmationEmailValidator
  : AbstractValidator<SendConfirmationEmailCommand>

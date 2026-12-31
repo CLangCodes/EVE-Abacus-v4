@@ -5,7 +5,7 @@ using Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using SharedKernel;
 
-namespace Application.Users.Register;
+namespace Application.Users.Registration.Register;
 
 internal sealed class RegisterUserCommandHandler(IUserService userService)
     : ICommandHandler<RegisterUserCommand, RegisterUserResponse>

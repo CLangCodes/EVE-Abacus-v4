@@ -3,7 +3,7 @@ using Domain.Users;
 using Microsoft.Extensions.Logging;
 using SharedKernel;
 
-namespace Application.Users.Register;
+namespace Application.Users.Registration.Register;
 
 internal sealed class UserRegisteredDomainEventHandler : IDomainEventHandler<UserRegisteredDomainEvent>
 {

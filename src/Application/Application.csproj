@@ -16,4 +16,9 @@
 	<InternalsVisibleTo Include="Application.UnitTests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Users\Login\LoginWith2fa\" />
+    <Folder Include="Users\ForgotPassword\" />
+  </ItemGroup>
+
 </Project>

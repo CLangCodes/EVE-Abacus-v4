@@ -3,13 +3,13 @@ using Domain.Users;
 using Microsoft.Extensions.Logging;
 using SharedKernel;
 
-namespace Application.Users.ConfirmUserEmail;
+namespace Application.Users.Registration.SendConfirmationEmail;
 
-internal sealed class ConfirmUserEmailDomainEventHandler
-    : IDomainEventHandler<UserConfirmedEmailDomainEvent>
+internal sealed class SendConfirmationEmailDomainEventHandler
+    : IDomainEventHandler<ConfirmationEmailWasSentDomainEvent>
 {
     public Task Handle(
-        UserConfirmedEmailDomainEvent domainEvent,
+        ConfirmationEmailWasSentDomainEvent domainEvent, 
         CancellationToken cancellationToken)
     {
         return Task.CompletedTask;

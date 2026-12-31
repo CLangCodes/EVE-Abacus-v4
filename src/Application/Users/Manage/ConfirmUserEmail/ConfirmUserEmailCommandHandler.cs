@@ -8,7 +8,7 @@ using Application.Users.GetByEmail;
 using Domain.Users;
 using SharedKernel;
 
-namespace Application.Users.ConfirmUserEmail;
+namespace Application.Users.Manage.ConfirmUserEmail;
 
 internal sealed class ConfirmUserEmailCommandHandler(IUserService userService)
     : ICommandHandler<ConfirmUserEmailCommand, ConfirmUserEmailResponse>

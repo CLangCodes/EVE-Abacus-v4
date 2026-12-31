@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Application.Users.Login.LoginWithPassword;
-using Application.Users.Register;
+using Application.Users.Registration.Register;
 using Domain.Users;
 using SharedKernel;
 

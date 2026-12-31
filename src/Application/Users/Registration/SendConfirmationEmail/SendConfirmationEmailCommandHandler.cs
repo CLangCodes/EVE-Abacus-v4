@@ -3,7 +3,7 @@ using Application.Abstractions.Messaging;
 using Domain.Users;
 using SharedKernel;
 
-namespace Application.Users.SendConfirmationEmail;
+namespace Application.Users.Registration.SendConfirmationEmail;
 
 internal sealed class SendConfirmationEmailCommandHandler
     (IUserService userService)
