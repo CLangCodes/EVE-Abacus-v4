@@ -11,13 +11,13 @@ using SharedKernel;
 namespace Application.Users.ConfirmUserEmail;
 
 internal sealed class ConfirmUserEmailCommandHandler(IUserService userService)
-    : ICommandHandler<ConfirmUserEmailCommand, Result>
+    : ICommandHandler<ConfirmUserEmailCommand, ConfirmUserEmailResponse>
 {
-    public async Task<Result> Handle(ConfirmUserEmailCommand command, CancellationToken cancellationToken)
+    public async Task<Result<ConfirmUserEmailResponse>> Handle(ConfirmUserEmailCommand command, CancellationToken cancellationToken)
     {
         if (command.UserId is null || command.Code is null)
         {
-            return Result.Failure(UserErrors.InvalidEmailConfirmationCode);
+            return Result.Failure<ConfirmUserEmailResponse>(UserErrors.InvalidEmailConfirmationCode);
         }
 
         Result<User> user = await userService.GetByIdAsync(
@@ -27,12 +27,18 @@ internal sealed class ConfirmUserEmailCommandHandler(IUserService userService)
 
         if (user.IsFailure)
         {
-            return Result.Failure(UserErrors.InvalidEmailConfirmationCode);
+            return Result.Failure<ConfirmUserEmailResponse>(UserErrors.InvalidEmailConfirmationCode);
         }
 
         Result confirmResult = await userService.ConfirmEmail(
             command.UserId, 
             command.Code);
 
+        if (confirmResult.IsFailure)
+        {
+            return Result.Failure<ConfirmUserEmailResponse>(UserErrors.InvalidEmailConfirmationCode);
+        }
+
+        return new ConfirmUserEmailResponse();
     }
 }

@@ -15,7 +15,6 @@ using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using SharedKernel;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Infrastructure.Authentication;
 
@@ -178,4 +177,27 @@ public class UserService(
         return Result.Success(new LoginUserResponse());
     }
 
+    public async Task<Result> ConfirmEmail(string userId, string code)
+    {
+        ApplicationUser? user = await userManager.FindByIdAsync(userId);
+
+        if (user is null)
+            return Result.Failure<LoginUserResponse>(UserErrors.InvalidEmailConfirmationCode);
+
+        string decryptedCode = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
+
+        IdentityResult result = await userManager.ConfirmEmailAsync(user, decryptedCode);
+        if (!result.Succeeded)
+        {
+            return Result.Failure<LoginUserResponse>(UserErrors.InvalidEmailConfirmationCode);
+        }
+        List<UserConfirmedEmailDomainEvent> domainEvents = new() { 
+            new(
+                user.Id,
+                dateTimeProvider.UtcNow
+            )
+        };
+        await domainEventsDispatcher.DispatchAsync(domainEvents);
+        return Result.Success();
+    }
 }
