@@ -42,4 +42,8 @@ public static class UserErrors
     public static readonly Error InvalidEmailConfirmationCode = Error.Unauthorized(
         "Users.InvalidEmailConfirmationCode",
         "The provided email confirmation code is invalid.");
+
+    public static readonly Error PasswordResetFailed = Error.Failure(
+        "Users.PasswordResetFailed",
+        "Failed to reset the user's password.");
 }

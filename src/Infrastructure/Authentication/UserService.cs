@@ -200,4 +200,35 @@ public class UserService(
         await domainEventsDispatcher.DispatchAsync(domainEvents);
         return Result.Success();
     }
+
+    public async Task<Result> ResetPassword(
+        string email,
+        string password,
+        string confirmPassword,
+        string code,
+        CancellationToken cancellationToken)
+    {
+        ApplicationUser? user = await userManager.FindByEmailAsync(email);
+
+        if (user is null)
+            return Result.Success(); // Don't reveal that the user does not exist
+
+        IdentityResult result = await userManager.ResetPasswordAsync(user, code, password);
+
+        if (result.Succeeded)
+        {
+            List<PasswordWasResetDomainEvent> domainEvents = new() {
+                new(
+                    user.Id,
+                    dateTimeProvider.UtcNow
+                )
+            };
+            await domainEventsDispatcher.DispatchAsync(domainEvents, CancellationToken.None);
+            return Result.Success();
+        }
+        else
+        {
+            return Result.Failure(UserErrors.PasswordResetFailed);
+        }
+    }
 }

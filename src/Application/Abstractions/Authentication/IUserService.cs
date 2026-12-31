@@ -43,4 +43,11 @@ public interface IUserService
     Task<Result> ConfirmEmail(
         string userId,
         string code);
+
+    Task<Result> ResetPassword(
+        string email,
+        string password,
+        string confirmPassword,
+        string code,
+        CancellationToken cancellationToken);
 }
