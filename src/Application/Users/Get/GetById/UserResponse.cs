@@ -1,4 +1,4 @@
-﻿namespace Application.Users.GetById;
+﻿namespace Application.Users.Get.GetById;
 
 public sealed record UserResponse
 {

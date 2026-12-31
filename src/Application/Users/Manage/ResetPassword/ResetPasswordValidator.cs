@@ -1,4 +1,4 @@
-﻿using Application.Users.SendConfirmationEmail;
+﻿using Application.Users.Registration.SendConfirmationEmail;
 using FluentValidation;
 
 namespace Application.Users.Manage.ResetPassword;

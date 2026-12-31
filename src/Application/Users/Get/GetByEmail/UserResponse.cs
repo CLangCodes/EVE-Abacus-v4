@@ -1,4 +1,4 @@
-﻿namespace Application.Users.GetByEmail;
+﻿namespace Application.Users.Get.GetByEmail;
 
 public sealed record UserResponse
 {

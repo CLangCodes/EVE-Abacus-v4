@@ -4,7 +4,7 @@ using System.Text;
 using Application.Abstractions.Authentication;
 using Application.Abstractions.Data;
 using Application.Abstractions.Messaging;
-using Application.Users.GetByEmail;
+using Application.Users.Get.GetByEmail;
 using Domain.Users;
 using SharedKernel;
 

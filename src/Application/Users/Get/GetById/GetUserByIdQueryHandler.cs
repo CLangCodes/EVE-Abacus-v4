@@ -5,7 +5,7 @@ using Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using SharedKernel;
 
-namespace Application.Users.GetById;
+namespace Application.Users.Get.GetById;
 
 internal sealed class GetUserByIdQueryHandler(IApplicationDbContext context, IUserContext userContext)
     : IQueryHandler<GetUserByIdQuery, UserResponse>

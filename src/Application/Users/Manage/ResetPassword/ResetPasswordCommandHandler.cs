@@ -1,6 +1,6 @@
 ﻿using Application.Abstractions.Authentication;
 using Application.Abstractions.Messaging;
-using Application.Users.SendConfirmationEmail;
+using Application.Users.Registration.SendConfirmationEmail;
 using Domain.Users;
 using SharedKernel;
 

@@ -5,7 +5,7 @@ using Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using SharedKernel;
 
-namespace Application.Users.GetByEmail;
+namespace Application.Users.Get.GetByEmail;
 
 internal sealed class GetUserByEmailQueryHandler(IApplicationDbContext context, IUserContext userContext)
     : IQueryHandler<GetUserByEmailQuery, UserResponse>
