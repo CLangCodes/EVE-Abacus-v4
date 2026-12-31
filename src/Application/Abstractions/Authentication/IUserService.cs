@@ -58,4 +58,11 @@ public interface IUserService
     Task<Result<Uri>> ForgotPassword(
         string email,
         CancellationToken cancellationToken);
+
+    Task<Result> ChangePassword(
+        string email,
+        string CurrentPassword,
+        string NewPassword,
+        string ConfirmPassword,
+        CancellationToken cancellationToken);
 }
