@@ -1,5 +1,5 @@
 ﻿using Application.Abstractions.Messaging;
-using Application.Users.Login;
+using Application.Users.Login.LoginWithPassword;
 using SharedKernel;
 using Web.Api.Extensions;
 using Web.Api.Infrastructure;
@@ -14,17 +14,17 @@ internal sealed class Login : IEndpoint
     {
         app.MapPost("users/login", async (
             Request request,
-            ICommandHandler<LoginUserCommand, LoginUserResponse> handler,
+            ICommandHandler<LoginWithPasswordCommand, LoginWithPasswordResponse> handler,
             CancellationToken cancellationToken) =>
         {
-            var command = new LoginUserCommand(request.Email, request.Password);
+            var command = new LoginWithPasswordCommand(request.Email, request.Password);
 
-            Result<LoginUserResponse> result = await handler.Handle(command, cancellationToken);
+            Result<LoginWithPasswordResponse> result = await handler.Handle(command, cancellationToken);
 
             return result.Match(Results.Ok, CustomResults.Problem);
         })
         .AllowAnonymous()
-        .Produces<LoginUserResponse>(StatusCodes.Status200OK)
+        .Produces<LoginWithPasswordResponse>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status401Unauthorized)
         .WithTags(Tags.Users);
     }

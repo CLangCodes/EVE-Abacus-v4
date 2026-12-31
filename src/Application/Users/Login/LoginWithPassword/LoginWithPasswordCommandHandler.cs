@@ -5,13 +5,13 @@ using Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using SharedKernel;
 
-namespace Application.Users.Login;
+namespace Application.Users.Login.LoginWithPassword;
 
-internal sealed class LoginUserCommandHandler(
-    IUserService userService) : ICommandHandler<LoginUserCommand, LoginUserResponse>
+internal sealed class LoginWithPasswordCommandHandler(
+    IUserService userService) : ICommandHandler<LoginWithPasswordCommand, LoginWithPasswordResponse>
 {
-    public async Task<Result<LoginUserResponse>> Handle(
-        LoginUserCommand command, 
+    public async Task<Result<LoginWithPasswordResponse>> Handle(
+        LoginWithPasswordCommand command, 
         CancellationToken cancellationToken) =>
         await userService.LogUserInWithPassword(
             command.Email, 

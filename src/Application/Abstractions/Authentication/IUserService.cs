@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Application.Users.Login;
+using Application.Users.Login.LoginWithPassword;
 using Application.Users.Register;
 using Domain.Users;
 using SharedKernel;
@@ -10,7 +10,7 @@ namespace Application.Abstractions.Authentication;
 
 public interface IUserService
 {
-    Task<Result<LoginUserResponse>> LogUserInWithPassword(
+    Task<Result<LoginWithPasswordResponse>> LogUserInWithPassword(
         string email, 
         string password, 
         bool rememberMe,
