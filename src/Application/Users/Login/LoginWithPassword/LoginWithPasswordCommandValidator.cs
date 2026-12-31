@@ -4,11 +4,11 @@ using System.Text;
 using Application.Users.Register;
 using FluentValidation;
 
-namespace Application.Users.Login;
+namespace Application.Users.Login.LoginWithPassword;
 
-internal class LoginUserCommandValidator : AbstractValidator<LoginUserCommand>
+internal class LoginWithPasswordCommandValidator : AbstractValidator<LoginWithPasswordCommand>
 {
-    public LoginUserCommandValidator()
+    public LoginWithPasswordCommandValidator()
     {
         RuleFor(c => c.Email)
             .NotEmpty()

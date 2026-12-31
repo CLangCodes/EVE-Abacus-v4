@@ -3,7 +3,7 @@ using System.Buffers.Text;
 using System.Text;
 using System.Text.Encodings.Web;
 using Application.Abstractions.Authentication;
-using Application.Users.Login;
+using Application.Users.Login.LoginWithPassword;
 using Application.Users.Register;
 using Domain.Users;
 using Infrastructure.Authorization;
@@ -144,7 +144,7 @@ public class UserService(
         return Result.Success();
     }
 
-    public async Task<Result<LoginUserResponse>> LogUserInWithPassword(
+    public async Task<Result<LoginWithPasswordResponse>> LogUserInWithPassword(
         string email, 
         string password, 
         bool rememberMe,
@@ -155,7 +155,7 @@ public class UserService(
         ApplicationUser? user = await userManager.FindByEmailAsync(normalizedEmail);
 
         if (user is null)
-            return Result.Failure<LoginUserResponse>(UserErrors.SignInFailed);
+            return Result.Failure<LoginWithPasswordResponse>(UserErrors.SignInFailed);
         
         SignInResult check = await signInManager.CheckPasswordSignInAsync(
             user, 
@@ -163,10 +163,10 @@ public class UserService(
             lockoutOnFailure: false);
 
         if (check.IsLockedOut)
-            return Result.Failure<LoginUserResponse>(UserErrors.LockedOut);
+            return Result.Failure<LoginWithPasswordResponse>(UserErrors.LockedOut);
 
         if (!check.Succeeded)
-            return Result.Failure<LoginUserResponse>(UserErrors.SignInFailed);
+            return Result.Failure<LoginWithPasswordResponse>(UserErrors.SignInFailed);
 
         List<UserLoggedInDomainEvent> domainEvent = [new UserLoggedInDomainEvent(
             user.Id,
@@ -176,7 +176,7 @@ public class UserService(
         
         await domainEventsDispatcher.DispatchAsync(domainEvent);
 
-        return Result.Success(new LoginUserResponse());
+        return Result.Success(new LoginWithPasswordResponse());
     }
 
     public async Task<Result> ConfirmEmail(string userId, string code)
@@ -184,14 +184,14 @@ public class UserService(
         ApplicationUser? user = await userManager.FindByIdAsync(userId);
 
         if (user is null)
-            return Result.Failure<LoginUserResponse>(UserErrors.InvalidEmailConfirmationCode);
+            return Result.Failure<LoginWithPasswordResponse>(UserErrors.InvalidEmailConfirmationCode);
 
         string decryptedCode = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(code));
 
         IdentityResult result = await userManager.ConfirmEmailAsync(user, decryptedCode);
         if (!result.Succeeded)
         {
-            return Result.Failure<LoginUserResponse>(UserErrors.InvalidEmailConfirmationCode);
+            return Result.Failure<LoginWithPasswordResponse>(UserErrors.InvalidEmailConfirmationCode);
         }
         List<UserConfirmedEmailDomainEvent> domainEvents = [
             new(
