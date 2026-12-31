@@ -1,3 +1,6 @@
-﻿namespace Application.Users.ConfirmUserEmail;
+﻿using System.Windows.Input;
+using Application.Abstractions.Messaging;
 
-public sealed record ConfirmUserEmailCommand(string UserId, string Code);
+namespace Application.Users.ConfirmUserEmail;
+
+public sealed record ConfirmUserEmailCommand(string UserId, string Code) : ICommand<ConfirmUserEmailResponse>;
