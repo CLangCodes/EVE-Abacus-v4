@@ -3,7 +3,7 @@ using Domain.Users;
 using Microsoft.Extensions.Logging;
 using SharedKernel;
 
-namespace Application.Users.Manage.ConfirmUserEmail;
+namespace Application.Users.Registration.ConfirmUserEmail;
 
 internal sealed class ConfirmUserEmailDomainEventHandler
     : IDomainEventHandler<UserConfirmedEmailDomainEvent>
