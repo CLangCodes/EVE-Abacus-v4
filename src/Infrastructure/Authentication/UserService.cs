@@ -266,6 +266,7 @@ public class UserService(
 
         if (user is null)
             return Result.Success<Uri>(redirectUrl); // Don't reveal that the user does not exist
+
         string code = await userManager.GeneratePasswordResetTokenAsync(user);
         code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
         string callbackUrl = navigationManger.GetUriWithQueryParameters(
@@ -274,5 +275,20 @@ public class UserService(
 
         await emailSender.SendPasswordResetLinkAsync(user, email, HtmlEncoder.Default.Encode(callbackUrl));
         return Result.Success<Uri>(redirectUrl);
+    }
+
+    public async Task<Result> ChangePassword(string email, string CurrentPassword, string NewPassword, string ConfirmPassword, CancellationToken cancellationToken)
+    {
+        ApplicationUser? user = await userManager.FindByEmailAsync(email);
+
+        if (user is null)
+            return Result.Failure(UserErrors.NotFoundByEmail);
+
+        IdentityResult result = await userManager.ChangePasswordAsync(user, CurrentPassword, NewPassword);
+
+        if (!result.Succeeded)
+            return Result.Failure(UserErrors.PasswordResetFailed);
+
+        return Result.Success();
     }
 }
