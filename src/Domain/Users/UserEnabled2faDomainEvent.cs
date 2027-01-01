@@ -2,6 +2,6 @@
 
 namespace Domain.Users;
 
-public sealed record UserEnabled2faDomainEvent(
+public sealed record UserEnabledTwoFactorAuthenticationDomainEvent(
     Guid UserId,
     DateTime Timestamp) : IDomainEvent;

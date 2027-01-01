@@ -1,0 +1,3 @@
+﻿namespace Application.Users.Manage.TwoFactorAuthentication.DisableTwoFactorAuthentication;
+
+public sealed record DisableTwoFactorAuthenticationResponse();

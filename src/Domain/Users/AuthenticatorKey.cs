@@ -3,7 +3,7 @@
 namespace Domain.Users;
 
 /// <summary>
-/// A data object for the Authentication Key through the MS Identities 2fa
+/// A data object for the Authentication Key through the MS Identities TwoFactorAuthentication
 /// </summary>
 public sealed class AuthenticatorKey
 {

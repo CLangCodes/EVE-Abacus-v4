@@ -5,7 +5,7 @@ using SharedKernel;
 
 namespace Domain.Users;
 
-public sealed record UserDisabled2faDomainEvent(
+public sealed record UserDisabledTwoFactorAuthenticationDomainEvent(
     Guid UserId,
     DateTime Timestamp
     ) : IDomainEvent;

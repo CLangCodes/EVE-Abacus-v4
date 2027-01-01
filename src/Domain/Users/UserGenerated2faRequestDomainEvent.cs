@@ -2,7 +2,7 @@
 
 namespace Domain.Users;
 
-public sealed record UserGenerated2faRequestDomainEvent(
+public sealed record UserGeneratedTwoFactorAuthenticationRequestDomainEvent(
     Guid UserId,
     DateTime Timestamp
     ) : IDomainEvent;

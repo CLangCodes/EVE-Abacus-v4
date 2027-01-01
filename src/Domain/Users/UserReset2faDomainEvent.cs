@@ -2,7 +2,7 @@
 
 namespace Domain.Users;
 
-public sealed record UserReset2faDomainEvent(
+public sealed record UserResetTwoFactorAuthenticationDomainEvent(
     Guid UserId,
     DateTime Timestamp
     ) : IDomainEvent;

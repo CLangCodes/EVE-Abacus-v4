@@ -299,7 +299,7 @@ public class UserService(
         return Result.Success();
     }
 
-    public async Task<Result<IEnumerable<string>?>> Enable2fa(
+    public async Task<Result<IEnumerable<string>?>> EnableTwoFactorAuthentication(
         Guid userId,
         string code,
         CancellationToken cancellationToken)
@@ -311,13 +311,13 @@ public class UserService(
 
         string verificationCode = code.Replace(" ", string.Empty).Replace("-", string.Empty);
 
-        bool is2faTokenValid = await userManager.VerifyTwoFactorTokenAsync(
+        bool isTwoFactorAuthenticationTokenValid = await userManager.VerifyTwoFactorTokenAsync(
             user, 
             userManager.Options.Tokens.AuthenticatorTokenProvider, 
             verificationCode);
 
-        if (!is2faTokenValid)
-            return Result.Failure<IEnumerable<string>?>(UserErrors.Invalid2faCode);
+        if (!isTwoFactorAuthenticationTokenValid)
+            return Result.Failure<IEnumerable<string>?>(UserErrors.InvalidTwoFactorAuthenticationCode);
 
         await userManager.SetTwoFactorEnabledAsync(user, true);
 
@@ -326,7 +326,7 @@ public class UserService(
         if (recoveryCodeCount == 0)
             recoveryCodes = await userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, 10);
 
-        List<UserEnabled2faDomainEvent> domainEvents = [ new UserEnabled2faDomainEvent(
+        List<UserEnabledTwoFactorAuthenticationDomainEvent> domainEvents = [ new UserEnabledTwoFactorAuthenticationDomainEvent(
             userId,
             dateTimeProvider.UtcNow)];
 
@@ -335,7 +335,7 @@ public class UserService(
         return Result.Success(recoveryCodes);
     }
 
-    public async Task<Result> Disable2fa(Guid userId, CancellationToken cancellationToken)
+    public async Task<Result> DisableTwoFactorAuthentication(Guid userId, CancellationToken cancellationToken)
     {
         ApplicationUser? user = await userManager.FindByIdAsync(userId.ToString());
         if (user is null)
@@ -343,7 +343,7 @@ public class UserService(
 
         await userManager.SetTwoFactorEnabledAsync(user, false);
 
-        List<UserDisabled2faDomainEvent> domainEvents = [ new UserDisabled2faDomainEvent(
+        List<UserDisabledTwoFactorAuthenticationDomainEvent> domainEvents = [ new UserDisabledTwoFactorAuthenticationDomainEvent(
             userId,
             dateTimeProvider.UtcNow)];
         await domainEventsDispatcher.DispatchAsync(domainEvents, CancellationToken.None);
@@ -352,7 +352,7 @@ public class UserService(
     }
 
 
-    public async Task<Result<AuthenticatorKey>> Get2faSharedKey(Guid userId, CancellationToken cancellationToken)
+    public async Task<Result<AuthenticatorKey>> GetTwoFactorAuthenticationSharedKey(Guid userId, CancellationToken cancellationToken)
     {
         ApplicationUser? user = await userManager.FindByIdAsync(userId.ToString());
         if (user is null)
@@ -367,7 +367,7 @@ public class UserService(
 
         if (string.IsNullOrEmpty(unformattedKey))
         {
-            return Result.Failure<AuthenticatorKey>(UserErrors.Invalid2faAuthKey);
+            return Result.Failure<AuthenticatorKey>(UserErrors.InvalidTwoFactorAuthenticationAuthKey);
         }
 
         string sharedKey = FormatKey(unformattedKey);
@@ -412,7 +412,7 @@ public class UserService(
             unformattedKey);
     }
 
-    public async Task<Result> Reset2fa(Guid userId, CancellationToken cancellationToken)
+    public async Task<Result> ResetTwoFactorAuthentication(Guid userId, CancellationToken cancellationToken)
     {
         ApplicationUser? user = await userManager.FindByIdAsync(userId.ToString());
         if (user is null)
@@ -422,7 +422,7 @@ public class UserService(
         
         await userManager.ResetAuthenticatorKeyAsync(user);
 
-        List<UserReset2faDomainEvent> domainEvents = [ new UserReset2faDomainEvent(
+        List<UserResetTwoFactorAuthenticationDomainEvent> domainEvents = [ new UserResetTwoFactorAuthenticationDomainEvent(
             userId,
             dateTimeProvider.UtcNow)];
         await domainEventsDispatcher.DispatchAsync(domainEvents, CancellationToken.None);

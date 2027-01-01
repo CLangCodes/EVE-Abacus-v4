@@ -66,20 +66,20 @@ public interface IUserService
         string ConfirmPassword,
         CancellationToken cancellationToken);
 
-    Task<Result<AuthenticatorKey>> Get2faSharedKey(
+    Task<Result<AuthenticatorKey>> GetTwoFactorAuthenticationSharedKey(
         Guid userId,
         CancellationToken cancellationToken);
 
-    Task<Result<IEnumerable<string>?>> Enable2fa(
+    Task<Result<IEnumerable<string>?>> EnableTwoFactorAuthentication(
         Guid userId,
         string code,
         CancellationToken cancellationToken);
 
-    Task<Result> Reset2fa(
+    Task<Result> ResetTwoFactorAuthentication(
         Guid userId,
         CancellationToken cancellationToken);
 
-    Task<Result> Disable2fa(
+    Task<Result> DisableTwoFactorAuthentication(
     Guid userId,
     CancellationToken cancellationToken);
 }

@@ -47,12 +47,12 @@ public static class UserErrors
         "Users.InvalidEmailConfirmationCode",
         "The provided email confirmation code is invalid.");
 
-    public static readonly Error Invalid2faCode = Error.Unauthorized(
-        "Users.Invalid2faCode",
+    public static readonly Error InvalidTwoFactorAuthenticationCode = Error.Unauthorized(
+        "Users.InvalidTwoFactorAuthenticationCode",
         "The provided Verification code is invalid.");
 
-    public static readonly Error Invalid2faAuthKey = Error.Unauthorized(
-        "Users.Invalid2faAuthKey",
+    public static readonly Error InvalidTwoFactorAuthenticationAuthKey = Error.Unauthorized(
+        "Users.InvalidTwoFactorAuthenticationAuthKey",
         "The provided 2 Factor Authentication key is invalid.");
 
     public static readonly Error PasswordResetFailed = Error.Failure(

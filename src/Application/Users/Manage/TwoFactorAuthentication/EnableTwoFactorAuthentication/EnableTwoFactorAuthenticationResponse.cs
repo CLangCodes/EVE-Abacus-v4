@@ -1,0 +1,3 @@
+﻿namespace Application.Users.Manage.TwoFactorAuthentication.EnableTwoFactorAuthentication;
+
+public sealed record EnableTwoFactorAuthenticationResponse(IEnumerable<string> RecoveryCodes);
