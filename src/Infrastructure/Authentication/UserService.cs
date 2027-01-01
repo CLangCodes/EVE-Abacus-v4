@@ -335,6 +335,23 @@ public class UserService(
         return Result.Success(recoveryCodes);
     }
 
+    public async Task<Result> Disable2fa(Guid userId, CancellationToken cancellationToken)
+    {
+        ApplicationUser? user = await userManager.FindByIdAsync(userId.ToString());
+        if (user is null)
+            return Result.Failure(UserErrors.NotFoundById);
+
+        await userManager.SetTwoFactorEnabledAsync(user, false);
+
+        List<UserDisabled2faDomainEvent> domainEvents = [ new UserDisabled2faDomainEvent(
+            userId,
+            dateTimeProvider.UtcNow)];
+        await domainEventsDispatcher.DispatchAsync(domainEvents, CancellationToken.None);
+
+        return Result.Success();
+    }
+
+
     public async Task<Result<AuthenticatorKey>> Get2faSharedKey(Guid userId, CancellationToken cancellationToken)
     {
         ApplicationUser? user = await userManager.FindByIdAsync(userId.ToString());

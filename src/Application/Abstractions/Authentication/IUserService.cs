@@ -72,10 +72,14 @@ public interface IUserService
 
     Task<Result<IEnumerable<string>?>> Enable2fa(
         Guid userId,
-        string code, 
+        string code,
         CancellationToken cancellationToken);
 
     Task<Result> Reset2fa(
         Guid userId,
         CancellationToken cancellationToken);
+
+    Task<Result> Disable2fa(
+    Guid userId,
+    CancellationToken cancellationToken);
 }
