@@ -1,6 +1,6 @@
 ﻿using SharedKernel;
 
-namespace Domain.Users;
+namespace Domain.DomainEvents.Users.Login;
 
 public sealed record UserLoggedInDomainEvent(
     Guid UserId,

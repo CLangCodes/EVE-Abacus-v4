@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using SharedKernel;
 
-namespace Domain.Users;
+namespace Domain.DomainEvents.Users.Manage.TwoFactorAuthentication;
 
 public sealed record UserDisabledTwoFactorAuthenticationDomainEvent(
     Guid UserId,

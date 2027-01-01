@@ -1,6 +1,6 @@
 ﻿using SharedKernel;
 
-namespace Domain.Users;
+namespace Domain.DomainEvents.Users.Manage.TwoFactorAuthentication;
 
 public sealed record UserEnabledTwoFactorAuthenticationDomainEvent(
     Guid UserId,

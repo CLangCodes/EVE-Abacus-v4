@@ -1,6 +1,6 @@
 ﻿using SharedKernel;
 
-namespace Domain.Users;
+namespace Domain.DomainEvents.Users.Manage.Password;
 
 public sealed record UserChangedPasswordDomainEvent(
     Guid UserId,

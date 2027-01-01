@@ -6,6 +6,10 @@ using System.Text.Encodings.Web;
 using Application.Abstractions.Authentication;
 using Application.Users.Login.LoginWithPassword;
 using Application.Users.Registration.Register;
+using Domain.DomainEvents.Users.Login;
+using Domain.DomainEvents.Users.Manage.Password;
+using Domain.DomainEvents.Users.Manage.TwoFactorAuthentication;
+using Domain.DomainEvents.Users.Registration;
 using Domain.Users;
 using Infrastructure.Authorization;
 using Infrastructure.DomainEvents;
@@ -352,7 +356,9 @@ public class UserService(
     }
 
 
-    public async Task<Result<AuthenticatorKey>> GetTwoFactorAuthenticationSharedKey(Guid userId, CancellationToken cancellationToken)
+    public async Task<Result<AuthenticatorKey>> GetTwoFactorAuthenticationSharedKey(
+        Guid userId, 
+        CancellationToken cancellationToken)
     {
         ApplicationUser? user = await userManager.FindByIdAsync(userId.ToString());
         if (user is null)

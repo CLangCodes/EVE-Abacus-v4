@@ -1,5 +1,5 @@
 ﻿using Application.Abstractions.Authentication;
-using Domain.Users;
+using Domain.DomainEvents.Users.Manage.TwoFactorAuthentication;
 using Microsoft.Extensions.Logging;
 using SharedKernel;
 

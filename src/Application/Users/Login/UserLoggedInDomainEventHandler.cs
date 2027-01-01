@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using Domain.Users;
+using Domain.DomainEvents.Users.Login;
 using Microsoft.Extensions.Logging;
 using SharedKernel;
 
