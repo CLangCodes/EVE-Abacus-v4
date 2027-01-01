@@ -1,5 +1,6 @@
 ﻿
 using System.Buffers.Text;
+using System.Globalization;
 using System.Text;
 using System.Text.Encodings.Web;
 using Application.Abstractions.Authentication;
@@ -29,7 +30,8 @@ public class UserService(
     IEmailSender<ApplicationUser> emailSender,
     RoleManager<ApplicationRole> roleManager,
     IOptions<BaseUrlOptions> baseUrl,
-    IServiceScopeFactory serviceScopeFactory
+    IServiceScopeFactory serviceScopeFactory,
+    UrlEncoder urlEncoder
     ) : IUserService
 {
 
@@ -331,5 +333,65 @@ public class UserService(
         await domainEventsDispatcher.DispatchAsync(domainEvents, CancellationToken.None);
 
         return Result.Success(recoveryCodes);
+    }
+
+    public async Task<Result<AuthenticatorKey>> Get2faSharedKey(Guid userId, CancellationToken cancellationToken)
+    {
+        ApplicationUser? user = await userManager.FindByIdAsync(userId.ToString());
+        if (user is null)
+            return Result.Failure<AuthenticatorKey>(UserErrors.NotFoundById);
+
+        string? unformattedKey = await userManager.GetAuthenticatorKeyAsync(user);
+        if (string.IsNullOrEmpty(unformattedKey))
+        {
+            await userManager.ResetAuthenticatorKeyAsync(user);
+            unformattedKey = await userManager.GetAuthenticatorKeyAsync(user);
+        }
+
+        if (string.IsNullOrEmpty(unformattedKey))
+        {
+            return Result.Failure<AuthenticatorKey>(UserErrors.Invalid2faAuthKey);
+        }
+
+        string sharedKey = FormatKey(unformattedKey);
+        string email = await userManager.GetEmailAsync(user);
+
+        if (string.IsNullOrEmpty(email))
+        {
+            return Result.Failure<AuthenticatorKey>(UserErrors.NotFoundByEmail);
+        }
+
+        var authenticatorUri = new Uri(GenerateQrCodeUri(email, unformattedKey));
+
+        return Result.Success(AuthenticatorKey.Create(sharedKey, authenticatorUri));
+    }
+
+    private string FormatKey(string unformattedKey)
+    {
+        var result = new StringBuilder();
+        int currentPosition = 0;
+        while (currentPosition + 4 < unformattedKey.Length)
+        {
+            result.Append(unformattedKey.AsSpan(currentPosition, 4)).Append(' ');
+            currentPosition += 4;
+        }
+        if (currentPosition < unformattedKey.Length)
+        {
+            result.Append(unformattedKey.AsSpan(currentPosition));
+        }
+
+#pragma warning disable CA1308 // Normalize strings to uppercase
+        return result.ToString().ToLowerInvariant();
+#pragma warning restore CA1308 // Normalize strings to uppercase
+    }
+
+    private string GenerateQrCodeUri(string email, string unformattedKey)
+    {
+        return string.Format(
+            CultureInfo.InvariantCulture,
+            "otpauth://totp/{0}:{1}?secret={2}&issuer={0}&digits=6",
+            urlEncoder.Encode("Microsoft.AspNetCore.Identity.UI"),
+            urlEncoder.Encode(email),
+            unformattedKey);
     }
 }

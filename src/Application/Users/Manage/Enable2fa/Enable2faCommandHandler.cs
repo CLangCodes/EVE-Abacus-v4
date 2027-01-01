@@ -6,6 +6,10 @@ using SharedKernel;
 
 namespace Application.Users.Manage.Enable2fa;
 
+/// <summary>
+/// Enrollment in 2fa with the current code from the Authenticator app
+/// </summary>
+/// <param name="userService"></param>
 internal sealed class Enable2faCommandHandler
     (IUserService userService)
 : ICommandHandler<

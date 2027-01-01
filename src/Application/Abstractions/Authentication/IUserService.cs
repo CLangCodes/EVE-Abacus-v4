@@ -70,4 +70,8 @@ public interface IUserService
         Guid userId,
         string code, 
         CancellationToken cancellationToken);
+
+    Task<Result<AuthenticatorKey>> Get2faSharedKey(
+        Guid userId,
+        CancellationToken cancellationToken);
 }

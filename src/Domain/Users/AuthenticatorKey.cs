@@ -1,14 +1,37 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Text;
 
 namespace Domain.Users;
 
-internal class AuthenticatorKey
+/// <summary>
+/// A data object for the Authentication Key through the MS Identities 2fa
+/// </summary>
+public sealed class AuthenticatorKey
 {
-    public string Key { get; set; }
+    private readonly string _key;
+    private readonly Uri _uri;
 
-    internal string FormatKeyToLower(string unformattedKey)
+    private AuthenticatorKey(string key, Uri uri)
+    {
+        _key = key;
+        _uri = uri;
+    }
+
+    public static AuthenticatorKey Create(string key, Uri uri)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentNullException.ThrowIfNull(uri);
+
+        return new AuthenticatorKey(key, uri);
+    }
+
+    public string FormattedKey => FormatKey(_key);
+
+    /// <summary>
+    /// QR code should be handled securely
+    /// </summary>
+    public string QrCodeUri => _uri.AbsoluteUri;
+
+    private static string FormatKey(string unformattedKey)
     {
         var result = new StringBuilder();
         int currentPosition = 0;
@@ -22,9 +45,6 @@ internal class AuthenticatorKey
             result.Append(unformattedKey.AsSpan(currentPosition));
         }
 
-        // For the identities platform
-#pragma warning disable CA1308 // Normalize strings to uppercase
         return result.ToString().ToLowerInvariant();
-#pragma warning restore CA1308 // Normalize strings to uppercase
     }
 }

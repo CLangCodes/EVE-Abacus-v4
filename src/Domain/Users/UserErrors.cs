@@ -51,6 +51,10 @@ public static class UserErrors
         "Users.Invalid2faCode",
         "The provided Verification code is invalid.");
 
+    public static readonly Error Invalid2faAuthKey = Error.Unauthorized(
+        "Users.Invalid2faAuthKey",
+        "The provided 2 Factor Authentication key is invalid.");
+
     public static readonly Error PasswordResetFailed = Error.Failure(
         "Users.PasswordResetFailed",
         "Failed to reset the user's password.");
